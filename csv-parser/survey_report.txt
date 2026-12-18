@@ -1,0 +1,194 @@
+CLASS SURVEY: DATA INSPECTION
+Input file: Class survey.csv
+Rows: 103
+Columns: 16
+Column names:
+  - Timestamp
+  - Section
+  - Hours of sleep last night
+  - Tea, coffee or neither
+  - Biryani, dosa or pizza, if you could only eat one forever?
+  - Favourite programming language
+  - How comfortable are you with python
+  - Do you already use AI tools for coding?
+  - How familiar are you with Git
+  - Daily screen time in hours
+  - Commute to college in minutes
+  - Favorite movie watched in 2026
+  - Favourite IPL team
+  - How do you listen to music?
+  - Favourite singer
+  - How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional
+Data types:
+  - Timestamp: str
+  - Section: int64
+  - Hours of sleep last night: float64
+  - Tea, coffee or neither: str
+  - Biryani, dosa or pizza, if you could only eat one forever?: str
+  - Favourite programming language: str
+  - How comfortable are you with python: int64
+  - Do you already use AI tools for coding?: str
+  - How familiar are you with Git: int64
+  - Daily screen time in hours: float64
+  - Commute to college in minutes: float64
+  - Favorite movie watched in 2026: str
+  - Favourite IPL team: str
+  - How do you listen to music?: str
+  - Favourite singer: str
+  - How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional: str
+Missing values per column:
+  - Timestamp: 0
+  - Section: 0
+  - Hours of sleep last night: 1
+  - Tea, coffee or neither: 0
+  - Biryani, dosa or pizza, if you could only eat one forever?: 3
+  - Favourite programming language: 4
+  - How comfortable are you with python: 0
+  - Do you already use AI tools for coding?: 0
+  - How familiar are you with Git: 0
+  - Daily screen time in hours: 4
+  - Commute to college in minutes: 13
+  - Favorite movie watched in 2026: 16
+  - Favourite IPL team: 9
+  - How do you listen to music?: 0
+  - Favourite singer: 12
+  - How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional: 34
+
+DATA QUALITY REPORT
+- Survey responses loaded: 103
+- Text cells trimmed/case-standardized: 161
+- Numeric fields converted with pandas.to_numeric(errors='coerce').
+- Non-numeric entries converted to missing values: 1
+    How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional: 1
+- Impossible numeric values marked invalid: 0
+- Merged Favourite singer: 'Shreya' -> 'Shreya Ghoshal'
+- IQR outliers (listed separately; only Wrapped outliers are excluded
+  from Wrapped summaries, the average-student score, and the heatmap):
+    Hours of sleep last night: student 28=15.0, student 63=12.0, student 70=12.0, student 79=12.0, student 82=12.0, student 83=2.0, student 97=24.0, student 102=24.0, student 103=0.0 (IQR bounds 3.00 to 11.00)
+    How comfortable are you with python: student 8=1.0, student 10=1.0, student 22=1.0, student 34=1.0, student 36=1.0, student 41=1.0, student 55=1.0, student 64=1.0, student 89=1.0, student 94=1.0 (IQR bounds 1.50 to 5.50)
+    How familiar are you with Git: student 12=1.0, student 22=1.0, student 26=1.0, student 29=1.0, student 39=1.0 (IQR bounds 1.50 to 5.50)
+    Daily screen time in hours: student 29=20.0, student 63=20.0, student 97=24.0 (IQR bounds -2.50 to 17.50)
+    Commute to college in minutes: student 7=90.0, student 28=180.0, student 41=830.0, student 57=120.0, student 58=260.0, student 59=100.0, student 68=120.0, student 74=110.0, student 96=150.0 (IQR bounds -27.50 to 72.50)
+    How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional: student 1=19000, student 7=40000, student 31=35000, student 38=20000, student 39=19000, student 45=33550, student 65=27000, student 99=25000 (IQR bounds -11155.88 to 18673.12)
+- Invalid values are set to missing for that field, not used in that field's summaries; the rest of the student's answers are retained.
+- Responses with at least one remaining missing answer: 55
+
+SURVEY QUESTIONS AND ANSWERS
+Question 1: What was the average number of hours students slept?
+Answer: 7.22 hours from 102 valid answers.
+Why it's interesting: The average gives a quick picture of the class's rest on the previous night.
+
+Question 2: What are the shortest and longest reported commutes?
+Answer: Shortest: 1 minutes (student(s) [17, 80, 89, 92]); longest: 830 minutes (student(s) [41]).
+Why it's interesting: Commute extremes show how different students' travel times can be.
+
+Question 3: Which food choice was selected most often?
+Answer: Biryani.
+Why it's interesting: The mode identifies the single most popular choice.
+
+Question 4: Which programming languages did students name?
+Answer: C, C++, Java, Javascript, May Be C, Python, Python And C, Rust
+Why it's interesting: The unique list shows the range of programming interests in the class.
+
+Question 5: How many students selected each music platform?
+Answer: 
+Choice
+Spotify          75
+Youtube Music    30
+Other            10
+Apple Music       6
+Amazon Music      2
+Why it's interesting: Splitting at semicolons counts every platform in multi-select responses.
+
+Question 6: What is the average Python comfort rating in each section?
+Answer: 
+Section Label
+Section 7    3.24
+Section 8    2.94
+Section 9    3.03
+Why it's interesting: Group averages help compare learning confidence across sections.
+
+Question 7: Which section has the highest Python comfort, and is the gap meaningful?
+Answer: Section 7 is highest (3.24/5); the gap to Section 8 (2.94/5) is 0.30 points, small by the chosen practical rule. Rule: a difference of at least 0.5 points is practically notable; this is not a statistical significance test.
+Why it's interesting: A stated practical threshold makes the comparison interpretable without claiming a formal test.
+
+Question 8: Do AI-tool users rate their Python comfort higher than non-users?
+Answer: AI-tool users (Yes/Sometimes): 3.08/5; non-users (No): 2.00/5. Users rate themselves higher by 1.08 points.
+Why it's interesting: This describes an association in the responses, not whether AI tools caused the difference.
+
+Question 9: Do coffee, chai, and neither respondents differ in average sleep?
+Answer: 
+Tea, coffee or neither
+Chai       7.11
+Coffee     7.37
+Neither    7.17 hours
+Why it's interesting: This checks whether the drink groups report different sleep amounts.
+
+Question 10: Is daily screen time correlated with sleep?
+Answer: Pearson correlation r = 0.375 (moderate positive relationship, based on 98 paired answers). A correlation does not show that screen time causes sleep changes.
+Why it's interesting: Correlation summarizes how two numeric responses move together without implying cause and effect.
+
+Question 11: What percentage prefers each food, and does it vary by section?
+Answer: Overall (%):
+Food choice
+Biryani    58.0
+Dosa       37.0
+Pizza       5.0
+Within each section (%):
+Food choice    Biryani  Dosa  Pizza
+Section Label                      
+Section 7         63.0  37.0    0.0
+Section 8         58.8  38.2    2.9
+Section 9         53.8  35.9   10.3
+Why it's interesting: Percentages make groups of different sizes easier to compare fairly.
+
+Question 12: Which singer was named most often after near-duplicate cleanup?
+Answer: Arijit Singh (frequency: 22).
+Why it's interesting: Combining safe spelling variants prevents one singer from being split across labels.
+
+Question 13: Which movie was named most often after near-duplicate cleanup?
+Answer: Scene (frequency: 11).
+Why it's interesting: A cleaned frequency count highlights shared movie choices despite minor spelling differences.
+
+CLASS AWARDS
+- Sleepiest Section: Section 9 (8.55 average hours).
+- Most Screen-Addicted Section: Section 9 (8.56 average hours/day).
+- Longest Commute: student 41, 830 minutes (IQR outlier).
+- Biggest Music Listener: student 67, 18000 minutes (Wrapped IQR outliers excluded).
+
+THE AVERAGE STUDENT
+- Student 46 is closest to the numeric class averages (root-mean-square z-score distance 0.28).
+- Their available numeric answers: sleep 7 hours, Python comfort 3 /5, Git familiarity 3 /5, screen time 5 hours/day, commute 30 minutes.
+- Method: each numeric answer is standardized as a z-score; the smallest average squared distance is the closest. Missing answers are skipped, and Wrapped outliers were excluded.
+
+MOST SIMILAR PAIR
+- Students 11 and 71 match on 9 of 13 answers they both provided (69.2%).
+- Matching is exact after cleaning; blank answers and the unique timestamp are not compared.
+
+SECTION LEADERBOARD
+- Formula: Python comfort / 5 × 70 points, plus (1 − average screen-time hours / 24) × 30 points. Higher comfort and lower screen time raise the score.
+               Combined score  Mean Python comfort  Mean screen time
+Section Label                                                       
+Section 7               66.18                 3.24              7.36
+Section 8               63.35                 2.94              6.28
+Section 9               61.65                 3.03              8.56
+
+CHART FILES
+- survey_correlation_heatmap.png
+- python_comfort_by_section.png
+- food_preference_by_section.png
+
+Full report written to: survey_report.txt
+
+PANDAS FUNCTIONS USED (VIVA NOTES)
+- read_csv: loads the CSV into a DataFrame.
+- isna / notna: find missing values and valid entries.
+- to_numeric: converts numeric-looking text; errors='coerce' marks invalid text missing.
+- value_counts / mode / unique: summarize frequencies, most common, and distinct values.
+- groupby / mean / max / min: calculate summaries for groups and numeric columns.
+- quantile: calculate quartiles used by the IQR outlier rule.
+- explode / str.split: separate a multi-select music response into platform choices.
+- crosstab: compare food percentages between sections.
+- corr: calculate correlations between numeric columns.
+- dropna: omit missing values from a specific calculation.
+
